@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Tony Ann ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Romantic & Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        handwriting: ['Caveat', 'cursive'],
+                    },
+                    colors: {
+                        roseBlush: '#fff0f3',
+                        rosePetal: '#ffccd5',
+                        roseLove: '#ff4d6d',
+                        roseDeep: '#c9184a',
+                        roseDark: '#590d22',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-rose-50 via-pink-50 to-rose-100 text-rose-950 min-h-screen overflow-x-hidden relative selection:bg-rose-300 selection:text-rose-950">
+
+    <!-- Interactive Heart Canvas Background -->
+    <canvas id="heartCanvas" class="fixed inset-0 pointer-events-none z-0 w-full h-full"></canvas>
+
+    <!-- Floating Music / Vibe Toggle & Burst Button -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
+        <button id="burstHeartsBtn" title="Send extra love!" class="bg-rose-500 hover:bg-rose-600 active:scale-95 text-white p-4 rounded-full shadow-lg shadow-rose-300/60 transition-all duration-200 flex items-center justify-center group">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 group-hover:scale-125 transition-transform" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SECTION 1: FUNNY INTERACTIVE LANDING PAGE  -->
+    <!-- ========================================== -->
+    <main id="landingSection" class="relative z-10 min-h-screen flex flex-col items-center justify-center p-6 text-center transition-all duration-700">
+        <div class="max-w-lg w-full bg-white/80 backdrop-blur-md border border-rose-200 rounded-3xl p-8 sm:p-10 shadow-2xl shadow-rose-200/50">
+            
+            <!-- Cute Badge -->
+            <div class="inline-flex items-center gap-2 bg-rose-100 text-rose-700 text-xs font-semibold px-4 py-1.5 rounded-full mb-6 uppercase tracking-wider">
+                <span>⚠️ Top Secret Security Clearance</span>
+            </div>
+
+            <!-- Funny Headline -->
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-rose-900 mb-4 leading-tight">
+                Are you <span class="text-rose-600 underline decoration-wavy decoration-rose-300">Tony Ann</span>?
+            </h1>
+
+            <p class="text-rose-800/80 text-base sm:text-lg mb-8 leading-relaxed">
+                This page contains alot of cringe but its from my heart.
+            </p>
+
+            <!-- Interactive Playful Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 relative min-h-[110px] sm:min-h-[60px]">
+                <!-- Yes Button (Opens the Letter) -->
+                <button id="openLetterBtn" class="w-full sm:w-auto bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-semibold px-8 py-4 rounded-2xl shadow-lg shadow-rose-400/40 hover:shadow-rose-500/60 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer z-20">
+                    Yes, I'm Tony Ann 💅✨
+                </button>
+
+                <!-- Dodge Button (Playful No) -->
+                <button id="dodgeBtn" class="w-full sm:w-auto bg-rose-100 hover:bg-rose-200 text-rose-700 font-medium px-6 py-4 rounded-2xl transition-all duration-200 cursor-pointer">
+                    No, wrong person 🏃💨
+                </button>
+            </div>
+
+            <!-- Funny Toast Message Container (Replaces alert) -->
+            <p id="funnyHint" class="text-xs text-rose-500 font-medium mt-6 h-5 transition-opacity duration-300 opacity-0">
+                Nice try! You can't escape this letter 😂
+            </p>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- SECTION 2: THE ROMANTIC LOVE LETTER        -->
+    <!-- ========================================== -->
+    <section id="letterSection" class="hidden opacity-0 relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-20 transition-all duration-1000">
+        
+        <!-- Top Navigation Back Button -->
+        <div class="flex justify-between items-center mb-8">
+            <button id="backBtn" class="inline-flex items-center gap-2 text-sm font-medium text-rose-700 hover:text-rose-900 bg-white/70 hover:bg-white backdrop-blur-sm px-4 py-2 rounded-full border border-rose-200 transition">
+                <span>← Back to security check</span>
+            </button>
+            <span class="text-xs font-medium text-rose-600 bg-rose-100/80 px-3 py-1.5 rounded-full">
+                Tap anywhere for extra hearts 💕
+            </span>
+        </div>
+
+        <!-- Main Letter Card -->
+        <article class="bg-white/90 backdrop-blur-lg border border-rose-200/80 rounded-3xl p-6 sm:p-12 md:p-16 shadow-2xl shadow-rose-200/60 relative overflow-hidden">
+            
+            <!-- Decorative Corner Hearts -->
+            <div class="absolute -top-6 -right-6 text-rose-100 pointer-events-none select-none">
+                <svg class="w-36 h-36" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+
+            <!-- Letter Header -->
+            <header class="border-b border-rose-100 pb-8 mb-8">
+                <p class="font-handwriting text-2xl sm:text-3xl text-rose-500 mb-2">A little note from the heart...</p>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-rose-950">
+                    Dear Tony Ann,
+                </h2>
+            </header>
+
+            <!-- Photo 1: Top Right Polaroid Style (Her smiling in pink polo) -->
+            <div class="md:float-right md:ml-8 mb-8 mx-auto max-w-[260px] bg-white p-3 pb-6 rounded-2xl shadow-lg border border-rose-100 rotate-2 hover:rotate-0 transition-transform duration-300">
+                <div class="aspect-[4/5] w-full rounded-xl overflow-hidden bg-rose-50 relative group">
+                    <img 
+                        src="IMG-20261204-WA0003 (1).jpg" 
+                        onerror="this.src='https://placehold.co/400x500/ffe4e6/be123c?text=Tony+Ann+%E2%9D%A4%EF%B8%8F'"
+                        alt="Tony Ann smiling" 
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                <p class="font-handwriting text-xl text-center text-rose-700 mt-3">10/10 effortless vibe ✨</p>
+            </div>
+
+            <!-- Letter Body Content (All hyphens and dashes removed) -->
+            <div class="space-y-6 text-rose-950/90 text-base sm:text-lg leading-relaxed font-normal">
+                <p>
+                    I never expected we would be at this point, but maybe I should have. Looking back, I’ve always loved your vibe and your spirit. Our jokes were always pleasant to me, there’s just an effortless energy around you that makes everything feel lighter and more fun.
+                </p>
+
+                <p>
+                    Honestly, this should be an easy letter to write. The words should come easily, yet somehow there is so much I want to say that it’s hard to know where to start. I know we're still getting to know each other, and we’re still figuring out all the layers, but there's something about you that makes me genuinely look forward to every single conversation.
+                </p>
+
+                <p>
+                    Somewhere between our little inside jokes, the random late conversations, and learning the smallest details about you, you’ve quietly become someone I truly enjoy having in my life. You bring a warmth and authenticity that is rare to find, and I appreciate every bit of it.
+                </p>
+
+                <!-- Highlight Quote Callout -->
+                <blockquote class="my-8 p-6 bg-rose-50/90 border-l-4 border-rose-500 rounded-r-2xl italic font-serif text-rose-900 text-lg sm:text-xl">
+                    "I don't even want to get started on how beautiful you are, because once I start, I might not stop."
+                </blockquote>
+
+                <p>
+                    Seriously though, let's talk about it for a second. Your eyes, your lips, your eyebrows, and that’s just your face! Don't even get me started on your curves and the way you carry yourself with so much natural grace and confidence. It’s honestly unfair how effortlessly stunning you are, inside and out.
+                </p>
+
+                <p>
+                    I’m really glad our paths crossed the way they did. No pressure, no rush, I just wanted you to know that you’re appreciated, you’re admired, and I’m excited to keep sharing laughs, making memories, and seeing where this goes with you.
+                </p>
+            </div>
+
+            <!-- Photo Gallery Strip -->
+            <div class="mt-12 pt-8 border-t border-rose-100 clear-both">
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-rose-900 mb-2">See why you should send me more pictures? 📸</h3>
+                <p class="text-sm text-rose-600 mb-6">Proof that every single angle is undefeated:</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Photo 2: Full Body Bikini Picture with requested caption -->
+                    <div class="bg-white p-3 pb-5 rounded-2xl shadow-md border border-rose-100 -rotate-1 hover:rotate-0 transition-transform">
+                        <div class="aspect-[3/4] rounded-xl overflow-hidden bg-rose-50 relative">
+                            <img 
+                                src="WhatsApp Image 2026-12-04 at 1.51.14 PM.jpeg" 
+                                onerror="this.src='https://placehold.co/400x533/fecdd3/9f1239?text=Smaddy+can+shape+so+good'"
+                                alt="Tony Ann full body bikini" 
+                                class="w-full h-full object-cover"
+                            >
+                            <!-- Floating Badge on Image -->
+
+                        </div>
+                        <p class="font-handwriting text-xl text-center text-rose-700 mt-3">Smaddy can shape so good 😮‍💨</p>
+                    </div>
+
+                    <!-- Photo 3: River Bikini Picture -->
+                    <div class="bg-white p-3 pb-5 rounded-2xl shadow-md border border-rose-100 rotate-1 hover:rotate-0 transition-transform">
+                        <div class="aspect-[3/4] rounded-xl overflow-hidden bg-rose-50">
+                            <img 
+                                src="WhatsApp Image 2026-12-01 at 10.57.22 PM.jpeg" 
+                                onerror="this.src='https://placehold.co/400x533/fda4af/881337?text=River+Vibes'"
+                                alt="Tony Ann in the river" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <p class="font-handwriting text-xl text-center text-rose-700 mt-3">Pure natural beauty 🌿✨</p>
+                    </div>
+
+                    <!-- Photo 4: Close up River Smile -->
+                    <div class="bg-white p-3 pb-5 rounded-2xl shadow-md border border-rose-100 -rotate-1 hover:rotate-0 transition-transform">
+                        <div class="aspect-[3/4] rounded-xl overflow-hidden bg-rose-50">
+                            <img 
+                                src="WhatsApp Image 2026-12-01 at 10.55.50 PM.jpeg" 
+                                onerror="this.src='https://placehold.co/400x533/ffe4e6/be123c?text=That+Smile'"
+                                alt="Tony Ann river selfie" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <p class="font-handwriting text-xl text-center text-rose-700 mt-3">That smile gets me every time 😍</p>
+                    </div>
+
+                    <!-- Photo 5: Balcony Jeans & Top -->
+                    <div class="bg-white p-3 pb-5 rounded-2xl shadow-md border border-rose-100 rotate-1 hover:rotate-0 transition-transform">
+                        <div class="aspect-[3/4] rounded-xl overflow-hidden bg-rose-50">
+                            <img 
+                                src="IMG-20261201-WA0040.jpg" 
+                                onerror="this.src='https://placehold.co/400x533/fecdd3/9f1239?text=Looking+Amazing'"
+                                alt="Tony Ann leaning on wooden balcony" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <p class="font-handwriting text-xl text-center text-rose-700 mt-3">Always glowing 🌟</p>
+                    </div>
+
+                    <!-- Photo 6: Couple Picture (White outfits) -->
+                    <div class="bg-white p-3 pb-5 rounded-2xl shadow-md border border-rose-100 -rotate-1 hover:rotate-0 transition-transform">
+                        <div class="aspect-[3/4] rounded-xl overflow-hidden bg-rose-50">
+                            <img 
+                                src="IMG-20261129-WA0007.jpg" 
+                                onerror="this.src='https://placehold.co/400x533/fda4af/881337?text=Us'"
+                                alt="Us together in white" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <p class="font-handwriting text-xl text-center text-rose-700 mt-3">My favorite duo ❤️</p>
+                    </div>
+
+                    <!-- Photo 7: Couple Night Picture -->
+                    <div class="bg-white p-3 pb-5 rounded-2xl shadow-md border border-rose-100 rotate-1 hover:rotate-0 transition-transform">
+                        <div class="aspect-[3/4] rounded-xl overflow-hidden bg-rose-50">
+                            <img 
+                                src="PXL_20261130_020710800.jpg" 
+                                onerror="this.src='https://placehold.co/400x533/ffe4e6/be123c?text=Good+Times'"
+                                alt="Us smiling at night" 
+                                class="w-full h-full object-cover"
+                            >
+                        </div>
+                        <p class="font-handwriting text-xl text-center text-rose-700 mt-3">Always the best vibes with you 💕</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Compliment Generator & Sign off -->
+            <footer class="mt-12 pt-8 border-t border-rose-100 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6">
+                <div>
+                    <p class="text-rose-800/80 text-base mb-1">Always rooting for your smile,</p>
+                    <p class="font-handwriting text-3xl sm:text-4xl font-bold text-rose-600">Yours truly ❤️</p>
+                </div>
+
+                <!-- Interactive Button to get extra sweet/funny notes -->
+                <div class="w-full sm:w-auto flex flex-col items-stretch sm:items-end">
+                    <button id="extraComplimentBtn" class="bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-800 font-medium text-sm px-5 py-3 rounded-2xl transition flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Tap for one more truth ✨</span>
+                    </button>
+                    <p id="complimentDisplay" class="text-xs sm:text-sm text-rose-600 font-medium mt-2 text-center sm:text-right min-h-[20px]"></p>
+                </div>
+            </footer>
+
+        </article>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT: ANIMATIONS & INTERACTIVITY     -->
+    <!-- ========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- 1. ANIMATED FLOATING HEARTS CANVAS ---
+            const canvas = document.getElementById('heartCanvas');
+            const ctx = canvas.getContext('2d');
+            let hearts = [];
+
+            // Resize canvas dynamically to fit viewport
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            // Heart color palette
+            const heartColors = [
+                'rgba(255, 77, 109, 0.45)',
+                'rgba(255, 117, 143, 0.4)',
+                'rgba(201, 24, 74, 0.35)',
+                'rgba(255, 179, 193, 0.55)',
+                'rgba(244, 63, 94, 0.4)'
+            ];
+
+            class Heart {
+                constructor(x, y, isBurst = false) {
+                    this.x = x !== undefined ? x : Math.random() * canvas.width;
+                    this.y = y !== undefined ? y : canvas.height + 20;
+                    this.size = isBurst ? (Math.random() * 14 + 8) : (Math.random() * 16 + 8);
+                    this.speedY = isBurst ? (Math.random() * -4 - 1.5) : (Math.random() * -1.2 - 0.4);
+                    this.speedX = isBurst ? (Math.random() * 6 - 3) : (Math.random() * 0.8 - 0.4);
+                    this.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+                    this.wobble = Math.random() * Math.PI * 2;
+                    this.wobbleSpeed = Math.random() * 0.04 + 0.01;
+                    this.opacity = 1;
+                    this.isBurst = isBurst;
+                }
+
+                update() {
+                    this.y += this.speedY;
+                    this.wobble += this.wobbleSpeed;
+                    this.x += this.speedX + Math.sin(this.wobble) * 0.5;
+
+                    if (this.isBurst) {
+                        this.opacity -= 0.015;
+                        this.speedY += 0.05; // slight gravity after pop
+                    }
+                }
+
+                draw() {
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, this.opacity);
+                    ctx.fillStyle = this.color;
+                    ctx.translate(this.x, this.y);
+                    
+                    // Draw smooth heart shape
+                    const s = this.size;
+                    ctx.beginPath();
+                    ctx.moveTo(0, s / 4);
+                    ctx.bezierCurveTo(0, 0, -s / 2, 0, -s / 2, s / 4);
+                    ctx.bezierCurveTo(-s / 2, s / 2, 0, s * 0.75, 0, s);
+                    ctx.bezierCurveTo(0, s * 0.75, s / 2, s / 2, s / 2, s / 4);
+                    ctx.bezierCurveTo(s / 2, 0, 0, 0, 0, s / 4);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            // Initialize ambient background hearts
+            for (let i = 0; i < 28; i++) {
+                const h = new Heart();
+                h.y = Math.random() * canvas.height;
+                hearts.push(h);
+            }
+
+            // Spawn burst of hearts at coordinates
+            function spawnHeartBurst(x, y, count = 12) {
+                for (let i = 0; i < count; i++) {
+                    hearts.push(new Heart(x, y, true));
+                }
+            }
+
+            // Animation loop
+            function animateHearts() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Keep steady gentle flow of background hearts
+                if (hearts.filter(h => !h.isBurst).length < 30 && Math.random() < 0.08) {
+                    hearts.push(new Heart());
+                }
+
+                for (let i = hearts.length - 1; i >= 0; i--) {
+                    const h = hearts[i];
+                    h.update();
+                    h.draw();
+
+                    // Remove off-screen or faded hearts
+                    if (h.y < -30 || h.opacity <= 0) {
+                        hearts.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(animateHearts);
+            }
+            animateHearts();
+
+            // Click/Tap anywhere to spawn cute heart bursts
+            document.addEventListener('click', (e) => {
+                spawnHeartBurst(e.clientX, e.clientY, 8);
+            });
+
+            // Floating Heart Button Burst
+            document.getElementById('burstHeartsBtn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                spawnHeartBurst(window.innerWidth / 2, window.innerHeight / 2, 35);
+            });
+
+            // --- 2. PLAYFUL LANDING PAGE LOGIC ---
+            const dodgeBtn = document.getElementById('dodgeBtn');
+            const funnyHint = document.getElementById('funnyHint');
+            const openLetterBtn = document.getElementById('openLetterBtn');
+            const landingSection = document.getElementById('landingSection');
+            const letterSection = document.getElementById('letterSection');
+            const backBtn = document.getElementById('backBtn');
+
+            const funnyMessages = [
+                "Nice try! You can't escape this letter 😂",
+                "Stop playing, we both know it's Tony Ann 👀",
+                "Error 404: 'No' button not found 💅",
+                "Wrong button! Click the pink one already ❤️",
+                "You're too cute to click 'No' anyway ✨"
+            ];
+            let dodgeCount = 0;
+
+            function moveDodgeButton(e) {
+                if (e) e.preventDefault();
+                // Move button slightly within safe bounds so it stays visible and fun on mobile & desktop
+                const offsetX = (Math.random() - 0.5) * 140;
+                const offsetY = (Math.random() - 0.5) * 70;
+                dodgeBtn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+                
+                funnyHint.textContent = funnyMessages[dodgeCount % funnyMessages.length];
+                funnyHint.classList.remove('opacity-0');
+                dodgeCount++;
+            }
+
+            dodgeBtn.addEventListener('mouseover', moveDodgeButton);
+            dodgeBtn.addEventListener('touchstart', moveDodgeButton);
+            dodgeBtn.addEventListener('click', moveDodgeButton);
+
+            // Transition from Landing Page to Love Letter
+            openLetterBtn.addEventListener('click', () => {
+                spawnHeartBurst(window.innerWidth / 2, window.innerHeight / 2, 40);
+                landingSection.classList.add('opacity-0', 'scale-95');
+                
+                setTimeout(() => {
+                    landingSection.classList.add('hidden');
+                    letterSection.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    
+                    // Trigger fade-in
+                    requestAnimationFrame(() => {
+                        letterSection.classList.remove('opacity-0');
+                    });
+                }, 400);
+            });
+
+            // Return to Landing Page
+            backBtn.addEventListener('click', () => {
+                letterSection.classList.add('opacity-0');
+                setTimeout(() => {
+                    letterSection.classList.add('hidden');
+                    landingSection.classList.remove('hidden');
+                    requestAnimationFrame(() => {
+                        landingSection.classList.remove('opacity-0', 'scale-95');
+                    });
+                }, 400);
+            });
+
+            // --- 3. INTERACTIVE EXTRA COMPLIMENT GENERATOR ---
+            const extraComplimentBtn = document.getElementById('extraComplimentBtn');
+            const complimentDisplay = document.getElementById('complimentDisplay');
+            const extraTruths = [
+                "100% certified natural beauty with zero effort 🔥",
+                "Your laugh is easily top tier serotonin ✨",
+                "Best vibe in any room you walk into 👑",
+                "Still haven't gotten over those eyes & lips 😍",
+                "Talking to you is genuinely the highlight of my day 💕"
+            ];
+            let truthIndex = 0;
+
+            extraComplimentBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                complimentDisplay.textContent = extraTruths[truthIndex];
+                truthIndex = (truthIndex + 1) % extraTruths.length;
+                
+                const rect = extraComplimentBtn.getBoundingClientRect();
+                spawnHeartBurst(rect.left + rect.width / 2, rect.top, 12);
+            });
+        });
+    </script>
+</body>
+</html>
